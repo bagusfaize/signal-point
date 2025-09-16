@@ -33,7 +33,7 @@ export default function MapData({
     }
   }, [selectedId]);
 
-  console.log('clg points', points);
+  // console.log('clg points', points);
 
   const center = useMemo<[number, number]>(() => {
     if (points.length === 0) return [0, 0];
