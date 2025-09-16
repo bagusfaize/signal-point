@@ -36,7 +36,7 @@ export default function Home() {
 
       <div className="grid grid-cols-2 gap-4">
         {/* Table */}
-        <div>
+        <div className="h-[500px] overflow-auto">
           <div className="overflow-x-auto bg-white rounded shadow">
             <TableData
               data={filtered}
