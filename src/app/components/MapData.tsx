@@ -63,7 +63,8 @@ export default function MapData({
               <div>
                 <strong>Operator:</strong> {point.operator} <br />
                 <strong>RSRQ:</strong> {point.rsrq} <br />
-                <strong>Lat/Lng:</strong> {`${point.lat}, ${point.lng}`}
+                <strong>Lat:</strong> {point.lat} <br />
+                <strong>Lng:</strong> {point.lng} 
               </div>
             </Popup>
           </Marker>
