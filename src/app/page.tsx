@@ -9,6 +9,7 @@ const MapData = dynamic(() => import('./components/MapData'), { ssr: false });
 
 export default function Home() {
   const [operatorFilter, setOperatorFilter] = useState<string>('All');
+  const [selectedId, setSelectedId] = useState<number | null>(null);
 
   const { points, isLoading, error } = usePoints();
 
@@ -41,12 +42,17 @@ export default function Home() {
             <TableData
               data={filtered}
               loading={isLoading}
+              selectedId={selectedId}
+              onSelect={setSelectedId}
             />
           </div>
         </div>
         {/* Map  */}
         <div>
-          {filtered && <MapData points={filtered} />}
+          <MapData 
+            points={filtered}
+            selectedId={selectedId}
+          />
         </div>
       </div>
     </main>

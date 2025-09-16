@@ -1,7 +1,7 @@
 "use client";
 
 import 'leaflet/dist/leaflet.css';
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { MapContainer, Marker, Popup, TileLayer } from "react-leaflet";
 import { PointType } from "../types/type";
 import L from 'leaflet';
@@ -17,22 +17,32 @@ if (typeof window !== 'undefined') {
 
 interface PointsMapProps {
   points: PointType[];
+  selectedId: number | null;
 }
 
 export default function MapData({
-  points
+  points,
+  selectedId,
 }: PointsMapProps) {
+
+  const markerRefs = useRef<Record<string, L.Marker>>({});
+
+  useEffect(() => {
+    if (selectedId && markerRefs.current[selectedId]) {
+      markerRefs.current[selectedId].openPopup();
+    }
+  }, [selectedId]);
 
   console.log('clg points', points);
 
   const center = useMemo<[number, number]>(() => {
-  if (points.length === 0) return [0, 0];
+    if (points.length === 0) return [0, 0];
 
-  const latSum = points.reduce((sum, point) => sum + point.lat, 0);
-  const lngSum = points.reduce((sum, point) => sum + point.lng, 0);
+    const latSum = points.reduce((sum, point) => sum + point.lat, 0);
+    const lngSum = points.reduce((sum, point) => sum + point.lng, 0);
 
-  return [latSum / points.length, lngSum / points.length];
-}, [points]);
+    return [latSum / points.length, lngSum / points.length];
+  }, [points]);
 
   return (
     <div className="h-[450px] rounded overflow-hidden shadow">
@@ -42,7 +52,13 @@ export default function MapData({
           attribution='&copy; <a href="http://osm.org/copyright">OpenStreetMap</a>'
         />
         {points.map((point) => (
-          <Marker key={point.id} position={[point.lat, point.lng]}>
+          <Marker 
+            key={point.id} 
+            position={[point.lat, point.lng]}
+            ref={(ref) => {
+            if (ref) markerRefs.current[point.id] = ref;
+          }}
+            >
             <Popup>
               <div>
                 <strong>Operator:</strong> {point.operator} <br />

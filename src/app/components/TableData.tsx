@@ -3,11 +3,15 @@ import { PointType } from "../types/type";
 interface TableDataProps {
     data: PointType[];
     loading: boolean;
+    selectedId: number | null;
+    onSelect: (id: number) => void;
 }
 
 export default function TableData({
     data,
     loading,
+    selectedId,
+    onSelect,
 }: TableDataProps) {
     return (
         <div className="overflow-x-auto rounded-lg shadow-sm border border-gray-200">
@@ -30,7 +34,11 @@ export default function TableData({
                         data.map((p, idx) => (
                             <tr
                                 key={p.id}
-                                className="hover:bg-gray-50 transition-colors border-b border-gray-200"
+                                onClick={() => onSelect(p.id)}
+                                className={`cursor-pointer border-b border-gray-200 transition-colors ${p.id === selectedId
+                                        ? "bg-blue-100"
+                                        : "hover:bg-gray-50"
+                                    }`}
                             >
                                 <td className="px-4 py-3">{idx + 1}</td>
                                 <td className="px-4 py-3">{p.id}</td>
